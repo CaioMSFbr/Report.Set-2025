@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Performance MSF-Brasil (Set/2025)</title>
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js Datalabels Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Estilos Customizados -->
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+      
+      body {
+        font-family: 'Roboto', sans-serif;
+        background-color: #f8f9fa; /* msf-gray-light */
+      }
+
+      /* Definição da Paleta MSF "Clean" */
+      .bg-msf-red { background-color: #CC0000; }
+      .text-msf-red { color: #CC0000; }
+      .border-msf-red { border-color: #CC0000; }
+      
+      .bg-msf-red-light { background-color: #E53935; }
+      .text-msf-red-light { color: #E53935; }
+
+      .bg-msf-black { background-color: #212529; }
+      .text-msf-black { color: #212529; }
+      .border-msf-black { border-color: #212529; }
+
+      .bg-msf-gray-dark { background-color: #495057; }
+      .text-msf-gray-dark { color: #495057; }
+
+      .bg-msf-gray { background-color: #adb5bd; }
+      .text-msf-gray { color: #adb5bd; }
+      .border-msf-gray { border-color: #adb5bd; }
+
+      .bg-msf-gray-light { background-color: #f8f9fa; }
+      .bg-msf-white { background-color: #FFFFFF; }
+
+      /* Helpers de Chart */
+      .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 300px;
+        max-height: 400px;
+      }
+      .chart-container-bar {
+        height: 350px;
+      }
+      .chart-container-horizontal {
+        height: 550px; 
+      }
+      .chart-container-donut {
+        position: relative;
+        width: 100%;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 250px;
+        max-height: 350px;
+      }
+      @media (min-width: 768px) {
+        .chart-container-donut {
+          height: 300px;
+        }
+      }
+    </style>
+</head>
+<body class="bg-msf-gray-light text-msf-black">
+
+    <!-- Header -->
+    <header class="bg-msf-red text-white p-8 text-center shadow-xl">
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-2">ANÁLISE ESTRATÉGICA DE PERFORMANCE</h1>
+        <p class="text-xl md:text-2xl font-light">MSF-Brasil | Setembro 2025</p>
+        <p class="text-sm md:text-base font-light mt-4">Caio César Xavier <br> Estrategista de Redes Digitais</p>
+    </header>
+
+    <main class="max-w-screen-2xl mx-auto p-4 md:p-8">
+
+        <!-- 1. Big Numbers -->
+        <section class="bg-msf-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-3xl font-extrabold text-msf-black mb-6 text-center flex items-center justify-center">
+                <i class="fas fa-calculator mr-3"></i>
+                Nossos Números Macro (Set/2025)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <div class="bg-msf-gray-light p-6 rounded-lg text-center">
+                    <i class="fas fa-eye text-msf-red text-4xl mb-3"></i>
+                    <p class="text-lg text-msf-gray-dark">Alcance Total</p>
+                    <p class="text-4xl font-extrabold text-msf-black">4,71 M</p>
+                </div>
+                
+                <div class="bg-msf-gray-light p-6 rounded-lg text-center">
+                    <i class="fas fa-heart text-msf-red text-4xl mb-3"></i>
+                    <p class="text-lg text-msf-gray-dark">Engajamento Total</p>
+                    <p class="text-4xl font-extrabold text-msf-black">191 Mil</p>
+                </div>
+
+                <div class="bg-msf-gray-light p-6 rounded-lg text-center">
+                    <i class="fas fa-file-alt text-msf-red text-4xl mb-3"></i>
+                    <p class="text-lg text-msf-gray-dark">Posts Analisados</p>
+                    <p class="text-4xl font-extrabold text-msf-black">85</p> 
+                </div>
+                
+                <div class="bg-msf-gray-light p-6 rounded-lg text-center">
+                    <i class="fas fa-calendar-alt text-msf-red text-4xl mb-3"></i>
+                    <p class="text-lg text-msf-gray-dark">Período</p>
+                    <p class="text-4xl font-extrabold text-msf-black">Set/2025</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Gráficos de KPI (Alcance, Engajamento, % Taxa) -->
+        <section class="bg-msf-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-3xl font-extrabold text-msf-black mb-8 text-center flex items-center justify-center">
+                <i class="fas fa-chart-pie mr-3"></i>
+                O Duelo das Plataformas (KPIs Macro)
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                
+                <div class="text-center">
+                    <h3 class="text-xl font-bold text-msf-gray-dark mb-2">Gráfico 1: Divisão do Alcance</h3>
+                    <div class="chart-container-donut">
+                        <canvas id="reachDonutChart"></canvas>
+                    </div>
+                    <p class="text-msf-gray-dark mt-4">Facebook foi o motor de alcance, gerando 59% do total.</p>
+                </div>
+                
+                <div class="text-center">
+                    <h3 class="text-xl font-bold text-msf-gray-dark mb-2">Gráfico 2: Divisão do Engajamento</h3>
+                    <div class="chart-container-donut">
+                        <canvas id="engagementDonutChart"></canvas>
+                    </div>
+                    <p class="text-msf-gray-dark mt-4">Instagram foi o motor de engajamento, com 74% do total.</p>
+                </div>
+
+                <div class="text-center">
+                    <h3 class="text-xl font-bold text-msf-gray-dark mb-2">Gráfico 3: Taxa de Engaj. Média</h3>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="avgRateBarChart"></canvas>
+                    </div>
+                    <p class="text-msf-gray-dark mt-4">Instagram é **4x mais eficiente** para engajar (7,26%) do que o Facebook (1,80%).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Tabelas de Performance -->
+        <section class="bg-msf-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-3xl font-extrabold text-msf-black mb-8 text-center flex items-center justify-center">
+                <i class="fas fa-table mr-3"></i>
+                Performance Detalhada
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Tabela 1: Plataforma -->
+                <div>
+                    <h3 class="text-xl font-bold text-msf-gray-dark mb-4">Tabela 1: Performance por Plataforma</h3>
+                    <div class="overflow-x-auto rounded-lg border border-msf-gray">
+                        <table class="w-full text-left text-sm text-msf-gray-dark">
+                            <thead class="bg-msf-gray-light text-xs uppercase text-msf-black">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Plataforma</th>
+                                    <th scope="col" class="px-6 py-3">Alcance</th>
+                                    <th scope="col" class="px-6 py-3">Engajamento</th>
+                                    <th scope="col" class="px-6 py-3">% Eng. Média</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Instagram</th>
+                                    <td class="px-6 py-4">1.942.339</td>
+                                    <td class="px-6 py-4">141.114</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">7,26%</td>
+                                </tr>
+                                <tr class="bg-msf-white">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Facebook</th>
+                                    <td class="px-6 py-4">2.775.322</td>
+                                    <td class="px-6 py-4">49.887</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">1,80%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabela 2: Formato IG -->
+                <div>
+                    <h3 class="text-xl font-bold text-msf-gray-dark mb-4">Tabela 2: Performance por Formato (Instagram)</h3>
+                    <div class="overflow-x-auto rounded-lg border border-msf-gray">
+                        <table class="w-full text-left text-sm text-msf-gray-dark">
+                            <thead class="bg-msf-gray-light text-xs uppercase text-msf-black">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Formato</th>
+                                    <th scope="col" class="px-6 py-3">Alcance</th>
+                                    <th scope="col" class="px-6 py-3">Engajamento</th>
+                                    <th scope="col" class="px-6 py-3">% Eng. Média</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Imagem</th>
+                                    <td class="px-6 py-4">827.810</td>
+                                    <td class="px-6 py-4">81.191</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">9,81%</td>
+                                </tr>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Carrossel</th>
+                                    <td class="px-6 py-4">271.011</td>
+                                    <td class="px-6 py-4">22.500</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">8,30%</td>
+                                </tr>
+                                <tr class="bg-msf-white">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Reel</th>
+                                    <td class="px-6 py-4">843.518</td>
+                                    <td class="px-6 py-4">37.423</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">4,44%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabela 2.1: Formato FB (NOVO) -->
+                <div>
+                    <h3 class="text-xl font-bold text-msf-gray-dark mb-4">Tabela 2.1: Performance por Formato (Facebook)</h3>
+                    <div class="overflow-x-auto rounded-lg border border-msf-gray">
+                        <table class="w-full text-left text-sm text-msf-gray-dark">
+                            <thead class="bg-msf-gray-light text-xs uppercase text-msf-black">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Formato</th>
+                                    <th scope="col" class="px-6 py-3">Alcance</th>
+                                    <th scope="col" class="px-6 py-3">Engajamento</th>
+                                    <th scope="col" class="px-6 py-3">% Eng. Média</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Texto</th>
+                                    <td class="px-6 py-4">13.021</td>
+                                    <td class="px-6 py-4">324</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">2,49%</td>
+                                </tr>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Fotos</th>
+                                    <td class="px-6 py-4">2.490.443</td>
+                                    <td class="px-6 py-4">47.452</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">1,90%</td>
+                                </tr>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Links</th>
+                                    <td class="px-6 py-4">61.821</td>
+                                    <td class="px-6 py-4">893</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">1,44%</td>
+                                </tr>
+                                <tr class="bg-msf-white">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Vídeos</th>
+                                    <td class="px-6 py-4">210.037</td>
+                                    <td class="px-6 py-4">1.218</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">0,58%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabela 3: Editoria FB -->
+                <div>
+                    <h3 class="text-xl font-bold text-msf-gray-dark mb-4 mt-6">Tabela 3: Top Editorias (Facebook)</h3>
+                    <div class="overflow-x-auto rounded-lg border border-msf-gray">
+                        <table class="w-full text-left text-sm text-msf-gray-dark">
+                            <thead class="bg-msf-gray-light text-xs uppercase text-msf-black">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Editoria</th>
+                                    <th scope="col" class="px-6 py-3">Alcance</th>
+                                    <th scope="col" class="px-6 py-3">Engajamento</th>
+                                    <th scope="col" class="px-6 py-3">% Eng. Média</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">CWA - Gaza</th>
+                                    <td class="px-6 py-4">15.037</td>
+                                    <td class="px-6 py-4">773</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">5,14%</td>
+                                </tr>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Saúde Mental</th>
+                                    <td class="px-6 py-4">1.309.158</td>
+                                    <td class="px-6 py-4">39.166</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">2,99%</td>
+                                </tr>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Captação</th>
+                                    <td class="px-6 py-4">81.923</td>
+                                    <td class="px-6 py-4">609</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">0,74%</td>
+                                </tr>
+                                 <tr class="bg-msf-white">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Depoimento</th>
+                                    <td class="px-6 py-4">747.241</td>
+                                    <td class="px-6 py-4">3.007</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">0,40%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabela 4: Editoria IG -->
+                <div>
+                    <h3 class="text-xl font-bold text-msf-gray-dark mb-4 mt-6">Tabela 4: Top Editorias (Instagram)</h3>
+                    <div class="overflow-x-auto rounded-lg border border-msf-gray">
+                        <table class="w-full text-left text-sm text-msf-gray-dark">
+                            <thead class="bg-msf-gray-light text-xs uppercase text-msf-black">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Editoria</th>
+                                    <th scope="col" class="px-6 py-3">Alcance</th>
+                                    <th scope="col" class="px-6 py-3">Engajamento</th>
+                                    <th scope="col" class="px-6 py-3">% Eng. Média</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Saúde Mental</th>
+                                    <td class="px-6 py-4">283.383</td>
+                                    <td class="px-6 py-4">61.546</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">21,72%</td>
+                                </tr>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">CWA</th>
+                                    <td class="px-6 py-4">120.975</td>
+                                    <td class="px-6 py-4">15.761</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">13,03%</td>
+                                </tr>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">CWA - Gaza</th>
+                                    <td class="px-6 py-4">676.104</td>
+                                    <td class="px-6 py-4">30.358</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">4,49%</td>
+                                </tr>
+                                <tr class="bg-msf-white">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Captação</th>
+                                    <td class="px-6 py-4">134.423</td>
+                                    <td class="px-6 py-4">924</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">0,69%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. Gráficos de Otimização -->
+        <section class="bg-msf-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-3xl font-extrabold text-msf-black mb-8 text-center flex items-center justify-center">
+                <i class="fas fa-chart-line mr-3"></i>
+                Gráficos de Otimização Estratégica
+            </h2>
+            
+            <!-- SEÇÃO DE SEGUIDORES (GRÁFICOS 4.1 a 4.4) - LAYOUT 2x2 -->
+            <div class="mb-12">
+                <h3 class="text-xl font-bold text-msf-gray-dark text-center mb-6">Gráfico 4: Crescimento de Seguidores (Jan-Set 2025) por Rede</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="chart-container" style="height: 300px; max-width: 100%;">
+                        <canvas id="fbFollowerChart"></canvas>
+                    </div>
+                    <div class="chart-container" style="height: 300px; max-width: 100%;">
+                        <canvas id="igFollowerChart"></canvas>
+                    </div>
+                    <div class="chart-container" style="height: 300px; max-width: 100%;">
+                        <canvas id="liFollowerChart"></canvas>
+                    </div>
+                    <div class="chart-container" style="height: 300px; max-width: 100%;">
+                        <canvas id="twFollowerChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <!-- FIM SEGUIDORES -->
+
+            <!-- SEÇÃO GRÁFICOS OTIMIZAÇÃO - LAYOUT CORRIGIDO -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Gráfico 6 (Full Width) -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-xl font-bold text-msf-gray-dark text-center mb-4">Gráfico 6: Eficiência das Editorias (% Engajamento)</h3>
+                    <div class="chart-container chart-container-horizontal" style="height: 500px; max-width: 1000px;">
+                        <canvas id="editoriaRateHorizontalChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Grid 2x2 para os 4 gráficos restantes -->
+                <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-12 mt-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-msf-gray-dark text-center mb-4">Gráfico 5: Formatos (Instagram) - Alcance vs. Eficiência</h3>
+                        <div class="chart-container chart-container-bar">
+                            <canvas id="igFormatMixedChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold text-msf-gray-dark text-center mb-4">Gráfico 5.1: Formatos (Facebook) - Alcance vs. Eficiência</h3>
+                        <div class="chart-container chart-container-bar">
+                            <canvas id="fbFormatMixedChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold text-msf-gray-dark text-center mb-4">Gráfico 6.1: Editorias (Instagram) - Alcance vs. Eficiência</h3>
+                        <div class="chart-container chart-container-bar">
+                            <canvas id="igEditoriaMixedChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold text-msf-gray-dark text-center mb-4">Gráfico 6.2: Editorias (Facebook) - Alcance vs. Eficiência</h3>
+                        <div class="chart-container chart-container-bar">
+                            <canvas id="fbEditoriaMixedChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- FIM SEÇÃO OTIMIZAÇÃO -->
+
+        </section>
+
+        <!-- NOVA SEÇÃO: Top 5 Posts FB/IG -->
+        <section class="bg-msf-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-3xl font-extrabold text-msf-black mb-8 text-center flex items-center justify-center">
+                <i class="fab fa-facebook-square mr-2"></i><i class="fab fa-instagram-square mr-3"></i>
+                Top 5 Posts Individuais (Facebook & Instagram)
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-16">
+                
+                <div>
+                    <h3 class="text-xl font-bold text-msf-gray-dark text-center mb-4">Top 5 Alcance (Facebook)</h3>
+                    <div class="chart-container chart-container-horizontal">
+                        <canvas id="topAlcanceFBChart"></canvas>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-msf-gray-dark text-center mb-4">Top 5 Alcance (Instagram)</h3>
+                    <div class="chart-container chart-container-horizontal">
+                        <canvas id="topAlcanceIGChart"></canvas>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold text-msf-gray-dark text-center mb-4">Top 5 Engajamento (Facebook)</h3>
+                    <div class="chart-container chart-container-horizontal">
+                        <canvas id="topEngajamentoFBChart"></canvas>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-msf-gray-dark text-center mb-4">Top 5 Engajamento (Instagram)</h3>
+                    <div class="chart-container chart-container-horizontal">
+                        <canvas id="topEngajamentoIGChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-xl font-bold text-msf-gray-dark text-center mb-4">Top 5 Taxa de Engaj. (Facebook)</h3>
+                    <p class="text-center text-msf-gray-dark mb-4 -mt-4 text-sm">(Posts com >10k de alcance)</p>
+                    <div class="chart-container chart-container-horizontal">
+                        <canvas id="topTaxaFBChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-xl font-bold text-msf-gray-dark text-center mb-4">Top 5 Taxa de Engaj. (Instagram)</h3>
+                    <p class="text-center text-msf-gray-dark mb-4 -mt-4 text-sm">(Posts com >30k de alcance)</p>
+                    <div class="chart-container chart-container-horizontal">
+                        <canvas id="topTaxaIGChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- FIM DA SEÇÃO TOP 5 FB/IG -->
+
+        <!-- NOVA SEÇÃO: Análise LinkedIn -->
+        <section class="bg-msf-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-3xl font-extrabold text-msf-black mb-8 text-center flex items-center justify-center">
+                <i class="fab fa-linkedin mr-3"></i>
+                Análise de Performance: LinkedIn (Set/2025)
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Tabela 5: Formato LI -->
+                <div>
+                    <h3 class="text-xl font-bold text-msf-gray-dark mb-4">Tabela 5: Performance por Formato (LinkedIn)</h3>
+                    <div class="overflow-x-auto rounded-lg border border-msf-gray">
+                        <table class="w-full text-left text-sm text-msf-gray-dark">
+                            <thead class="bg-msf-gray-light text-xs uppercase text-msf-black">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Formato</th>
+                                    <th scope="col" class="px-6 py-3">Impressões (Alcance)</th>
+                                    <th scope="col" class="px-6 py-3">Interações (Engaj.)</th>
+                                    <th scope="col" class="px-6 py-3">% Eng. Média</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Video</th>
+                                    <td class="px-6 py-4">7.609</td>
+                                    <td class="px-6 py-4">93</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">1,22%</td>
+                                </tr>
+                                <tr class="bg-msf-white border-b border-msf-gray">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Photo</th>
+                                    <td class="px-6 py-4">50.186</td>
+                                    <td class="px-6 py-4">573</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">1,14%</td>
+                                </tr>
+                                <tr class="bg-msf-white">
+                                    <th scope="row" class="px-6 py-4 font-medium text-msf-black">Post (Texto)</th>
+                                    <td class="px-6 py-4">28.154</td>
+                                    <td class="px-6 py-4">282</td>
+                                    <td class="px-6 py-4 font-bold text-msf-red">1,00%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Gráfico 13: Top 5 Posts LI -->
+                <div>
+                    <h3 class="text-xl font-bold text-msf-gray-dark text-center mb-4">Gráfico 13: Top 5 Posts (LinkedIn) por Interações</h3>
+                    <div class="chart-container chart-container-horizontal" style="height: 400px;">
+                        <canvas id="topLinkedInChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FIM DA SEÇÃO LINKEDIN -->
+
+
+        <!-- SEÇÃO: O que? Como? Onde? -->
+        <section class="bg-msf-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-3xl font-extrabold text-msf-black mb-8 text-center flex items-center justify-center">
+                <i class="fas fa-map-signs mr-3"></i>
+                O que? Como? Onde?
+            </h2>
+            <p class="text-center max-w-3xl mx-auto text-msf-gray-dark -mt-4 mb-10">Uma análise tática cruzando as Editorias (O que?), Formatos (Como?) e Plataformas (Onde?) de maior eficiência para guiar a produção de conteúdo.</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Card Facebook -->
+                <div class="bg-msf-gray-light rounded-lg p-6 border-l-4 border-msf-black flex flex-col">
+                    <h3 class="text-2xl font-extrabold text-msf-black mb-4 flex items-center">
+                        <i class="fab fa-facebook-square mr-2"></i>
+                        Facebook
+                    </h3>
+                    
+                    <div class="mb-4">
+                        <span class="inline-block bg-msf-black text-white text-xs font-bold px-2 py-1 rounded-full uppercase mb-2">O QUE (Editoria)</span>
+                        <p class="text-msf-gray-dark">
+                            <span class="font-bold text-msf-red">"CWA - Gaza" (5,14% de taxa)</span> foi a editoria de crise com a maior eficiência. <span class="font-bold text-msf-red-light">"Saúde Mental" (2,99% de taxa)</span> foi highly eficiente para seu enorme alcance (1.3M). "Depoimento" (0,40%) teve alcance alto mas baixa eficiência.
+                        </p>
+                    </div>
+
+                    <div class="mb-4">
+                        <span class="inline-block bg-msf-black text-white text-xs font-bold px-2 py-1 rounded-full uppercase mb-2">COMO (Formato)</span>
+                        <p class="text-msf-gray-dark">
+                            <span class="font-bold text-msf-red-light">"Texto" (2,49% de taxa)</span> foi o formato mais eficiente. <span class="font-bold">"Fotos" (1,90% de taxa)</span> domina o volume e é a espinha dorsal da plataforma. <span class="font-bold text-msf-red">"Vídeos" (0,58% de taxa)</span> tiveram o pior desempenho de todos.
+                        </p>
+                    </div>
+
+                    <div class="mt-auto">
+                        <span class="inline-block bg-msf-black text-white text-xs font-bold px-2 py-1 rounded-full uppercase mb-2">Conclusão Tática (FB)</span>
+                        <p class="text-msf-gray-dark">
+                            Para <span class="font-bold">alcance massivo</span>, a fórmula é <span class="font-bold">"Saúde Mental" + "Fotos"</span>. Para <span class="font-bold">engajamento de nicho e posicionamento (máxima eficiência)</span>, a fórmula é <span class="font-bold">"CWA - Gaza" + "Links/Texto"</span>. Devemos abandonar a estratégia de vídeo nativo no Facebook.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card Instagram -->
+                <div class="bg-msf-gray-light rounded-lg p-6 border-l-4 border-msf-red flex flex-col">
+                    <h3 class="text-2xl font-extrabold text-msf-red mb-4 flex items-center">
+                        <i class="fab fa-instagram-square mr-2"></i>
+                        Instagram
+                    </h3>
+                    
+                    <div class="mb-4">
+                        <span class="inline-block bg-msf-red text-white text-xs font-bold px-2 py-1 rounded-full uppercase mb-2">O QUE (Editoria)</span>
+                        <p class="text-msf-gray-dark">
+                            <span class="font-bold text-msf-red">"Saúde Mental" (21,72% de taxa)</span> foi um sucesso absoluto, mais de 3x mais eficiente que a média. <span class="font-bold text-msf-red-light">"CWA" (13,03% de taxa)</span> também se destacou, mostrando que a audiência se engaja com temas humanitários complexos quando bem apresentados.
+                        </p>
+                    </div>
+
+                    <div class="mb-4">
+                        <span class="inline-block bg-msf-red text-white text-xs font-bold px-2 py-1 rounded-full uppercase mb-2">COMO (Formato)</span>
+                        <p class="text-msf-gray-dark">
+                            <span class="font-bold text-msf-red">"Imagem Estática" (9,81% de taxa)</span> e <span class="font-bold text-msf-red-light">"Carrossel" (8,30% de taxa)</span> são os reis da eficiência. <span class="font-bold">"Reels" (4,44% de taxa)</span> gera o maior alcance, mas é o formato *menos* eficiente para gerar engajamento de qualidade.
+                        </p>
+                    </div>
+
+                    <div class="mt-auto">
+                        <span class="inline-block bg-msf-red text-white text-xs font-bold px-2 py-1 rounded-full uppercase mb-2">Conclusão Tática (IG)</span>
+                        <p class="text-msf-gray-dark">
+                            A fórmula de <span class="font-bold">máxima eficiência</span> é <span class="font-bold">"Saúde Mental" + "Imagem Estática"</span>. Para <span class="font-bold">temas complexos (CWA/Gaza)</span>, devemos usar <span class="font-bold">"Carrossel"</span> para profundidade e eficiência. "Reels" deve ser usado taticamente para alcance (topo de funil), não para engajamento.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card LinkedIn (NOVO) -->
+                <div class="bg-msf-gray-light rounded-lg p-6 border-l-4 border-blue-600 flex flex-col">
+                    <h3 class="text-2xl font-extrabold text-blue-700 mb-4 flex items-center">
+                        <i class="fab fa-linkedin mr-2"></i>
+                        LinkedIn
+                    </h3>
+                    
+                    <div class="mb-4">
+                        <span class="inline-block bg-blue-700 text-white text-xs font-bold px-2 py-1 rounded-full uppercase mb-2">O QUE (Editoria)</span>
+                        <p class="text-msf-gray-dark">
+                            <span class="font-bold text-blue-700">"Recrutamento (Vagas)"</span> é, de longe, o principal pilar de engajamento. 3 dos 5 posts com mais interações foram sobre vagas, confirmando a natureza profissional da plataforma.
+                        </p>
+                    </div>
+
+                    <div class="mb-4">
+                        <span class="inline-block bg-blue-700 text-white text-xs font-bold px-2 py-1 rounded-full uppercase mb-2">COMO (Formato)</span>
+                        <p class="text-msf-gray-dark">
+                            <span class="font-bold text-blue-700">"Video" (1,22% de taxa)</span> e <span class="font-bold text-blue-700">"Photo" (1,14% de taxa)</span> são os formatos mais eficientes. O conteúdo de texto puro (Post) tem a menor eficiência (1,00%).
+                        </p>
+                    </div>
+
+                    <div class="mt-auto">
+                        <span class="inline-block bg-blue-700 text-white text-xs font-bold px-2 py-1 rounded-full uppercase mb-2">Conclusão Tática (LI)</span>
+                        <p class="text-msf-gray-dark">
+                            A estratégia deve ser <span class="font-bold">liderada por "Vagas"</span>. Para conteúdo de missão, a fórmula é <span class="font-bold">"Conscientização (Saúde)" + "Photo"</span>. Devemos usar esta plataforma para reforçar nossa marca empregadora e nossa autoridade técnica.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FIM DA SEÇÃO -->
+
+        <!-- 5. Insights -->
+        <section class="bg-msf-gray-light rounded-lg p-6">
+            <h2 class="text-3xl font-extrabold text-msf-black mb-8 text-center flex items-center justify-center">
+                <i class="fas fa-lightbulb mr-3"></i>
+                Principais Insights Estratégicos
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="border-l-4 border-green-600 bg-msf-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-extrabold text-green-700 mb-3 flex items-center">
+                        <i class="fas fa-check-circle mr-3"></i>
+                        A Fórmula do Sucesso
+                    </h3>
+                    <p class="text-msf-black font-semibold text-lg">"Saúde Mental" + "Imagem Estática"</p>
+                    <p class="text-msf-gray-dark mt-2">
+                        Esta combinação foi a mais poderosa de Setembro. Gerou o maior volume de engajamento no Facebook e a maior taxa de eficiência (21,72%) no Instagram.
+                    </p>
+                </div>
+                
+                <div class="border-l-4 border-blue-600 bg-msf-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-extrabold text-blue-700 mb-3 flex items-center">
+                        <i class="fas fa-bullhorn mr-3"></i>
+                        A Fórmula do Alcance
+                    </h3>
+                    <p class="text-msf-black font-semibold text-lg">"Crise (Gaza/Update)" + "Reels"</p>
+                    <p class="text-msf-gray-dark mt-2">
+                        Para máxima visibilidade e alcance (views passivos), usar Reels para cobrir crises de alto impacto é a estratégia correta no Instagram, embora sua eficiência de engajamento seja baixa (4,44%).
+                    </p>
+                </div>
+
+                <div class="border-l-4 border-msf-red bg-msf-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-extrabold text-msf-red mb-3 flex items-center">
+                        <i class="fas fa-times-circle mr-3"></i>
+                        A Fórmula do Fracasso
+                    </h3>
+                    <p class="text-msf-black font-semibold text-lg">"Captação Direta" + "Qualquer Formato"</p>
+                    <p class="text-msf-gray-dark mt-2">
+                        A audiência rejeita ativamente conteúdo de captação. A performance foi a pior em ambas as redes (<0.75% de taxa de engajamento), provando que esta abordagem deve ser abandonada.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-8 text-msf-gray-dark text-sm">
+        Relatório Interno de Performance | Médicos Sem Fronteiras (MSF) Brasil | Outubro 2025
+    </footer>
+
+    <!-- Scripts Chart.js -->
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            // Registrar plugins
+            Chart.register(ChartDataLabels);
+
+            // Paleta de Cores
+            const chartColors = {
+                redDark: '#CC0000',
+                redLight: '#E53935',
+                black: '#212529',
+                grayDark: '#495057',
+                gray: '#adb5bd',
+                fb: '#00508C', 
+                li: '#007BFF' 
+            };
+
+            // Configurações Globais dos Gráficos
+            Chart.defaults.font.family = 'Roboto';
+            Chart.defaults.font.weight = '400';
+            Chart.defaults.color = chartColors.grayDark;
+            Chart.defaults.plugins.legend.position = 'bottom';
+            Chart.defaults.plugins.tooltip.backgroundColor = chartColors.black;
+            Chart.defaults.plugins.tooltip.titleFont = { size: 14, weight: 'bold' };
+            Chart.defaults.plugins.tooltip.bodyFont = { size: 12 };
+            Chart.defaults.plugins.tooltip.padding = 10;
+            Chart.defaults.plugins.tooltip.cornerRadius = 4;
+            Chart.defaults.responsive = true;
+            Chart.defaults.maintainAspectRatio = false;
+            Chart.defaults.animation = { duration: 0 }; // Desativa animações para PDF
+            Chart.defaults.plugins.datalabels = { display: false }; // Desliga globalmente
+
+            // Funções de Gráficos de Seguidores (NOVOS 4.1 a 4.4)
+            const followerMonths = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set'];
+            const commonDatalabelsConfig = {
+                display: true,
+                align: (context) => (context.dataIndex % 2 === 0 ? 'top' : 'bottom'),
+                padding: { top: 4, bottom: 4 },
+                offset: 4, 
+                font: { size: 9, weight: 'bold' },
+                color: (context) => context.dataset.borderColor,
+                backgroundColor: 'rgba(255, 255, 255, 0.85)',
+                borderColor: (context) => context.dataset.borderColor,
+                borderWidth: 1,
+                borderRadius: 4,
+                formatter: (value) => value.toLocaleString('pt-BR')
+            };
+            
+            // FIX: Robust Callbacks
+            function formatPercent(value) {
+                if (typeof value === 'number') { return value + '%'; }
+                return ''; // Retorna string vazia se não for número
+            }
+            function formatK(value) {
+                if (typeof value !== 'number') return ''; // Retorna string vazia
+                if (value >= 1000) { return (value / 1000).toFixed(0) + 'K'; }
+                return value.toString();
+            }
+            function formatM(value) {
+                if (typeof value !== 'number') return ''; // Retorna string vazia
+                if (value >= 1000000) { return (value / 1000000).toFixed(1) + 'M'; }
+                if (value >= 1000) { return (value / 1000).toFixed(0) + 'K'; }
+                return value.toString();
+            }
+
+            // Gráfico 4.1: Facebook Followers
+            const fbFollowerCtx = document.getElementById('fbFollowerChart')?.getContext('2d');
+            if (fbFollowerCtx) {
+                new Chart(fbFollowerCtx, {
+                    type: 'line',
+                    data: {
+                        labels: followerMonths,
+                        datasets: [{
+                            label: 'Facebook',
+                            data: [11583990, 11612371, 11623843, 11631212, 11665208, 11660688, 11678589, 11697972, 11720104],
+                            borderColor: chartColors.fb,
+                            backgroundColor: chartColors.fb,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        plugins: { legend: { display: false }, title: { display: true, text: 'Facebook' }, datalabels: commonDatalabelsConfig },
+                        scales: { y: { ticks: { callback: formatM } } } 
+                    }
+                });
+            }
+
+            // Gráfico 4.2: Instagram Followers
+            const igFollowerCtx = document.getElementById('igFollowerChart')?.getContext('2d');
+            if (igFollowerCtx) {
+                new Chart(igFollowerCtx, {
+                    type: 'line',
+                    data: {
+                        labels: followerMonths,
+                        datasets: [{
+                            label: 'Instagram',
+                            data: [398308, 397987, 397133, 397110, 398000, 398560, 400392, 401067, 401313],
+                            borderColor: chartColors.redDark,
+                            backgroundColor: chartColors.redDark,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        plugins: { legend: { display: false }, title: { display: true, text: 'Instagram' }, datalabels: commonDatalabelsConfig },
+                        scales: { y: { ticks: { callback: formatK } } } 
+                    }
+                });
+            }
+
+            // Gráfico 4.3: LinkedIn Followers
+            const liFollowerCtx = document.getElementById('liFollowerChart')?.getContext('2d');
+            if (liFollowerCtx) {
+                new Chart(liFollowerCtx, {
+                    type: 'line',
+                    data: {
+                        labels: followerMonths,
+                        datasets: [{
+                            label: 'LinkedIn',
+                            data: [61169, 61420, 61585, 61772, 62108, 62542, 62879, 63059, 63313],
+                            borderColor: chartColors.li,
+                            backgroundColor: chartColors.li,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        plugins: { legend: { display: false }, title: { display: true, text: 'LinkedIn' }, datalabels: commonDatalabelsConfig },
+                        scales: { y: { ticks: { callback: formatK } } } 
+                    }
+                });
+            }
+
+            // Gráfico 4.4: X (Twitter) Followers
+            const twFollowerCtx = document.getElementById('twFollowerChart')?.getContext('2d');
+            if (twFollowerCtx) {
+                new Chart(twFollowerCtx, {
+                    type: 'line',
+                    data: {
+                        labels: followerMonths,
+                        datasets: [{
+                            label: 'X (Twitter)',
+                            data: [360337, 359971, 359590, 358918, 357557, 357293, 357097, 356791, 352425],
+                            borderColor: chartColors.black,
+                            backgroundColor: chartColors.black,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        plugins: { legend: { display: false }, title: { display: true, text: 'X (Twitter)' }, datalabels: commonDatalabelsConfig },
+                        scales: { y: { ticks: { callback: formatK } } } 
+                    }
+                });
+            }
+
+
+            // Gráfico 2: Divisão do Alcance (Doughnut)
+            const reachDonutCtx = document.getElementById('reachDonutChart')?.getContext('2d');
+            if (reachDonutCtx) {
+                new Chart(reachDonutCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Facebook (59%)', 'Instagram (41%)'],
+                        datasets: [{
+                            data: [2775322, 1942339],
+                            backgroundColor: [chartColors.black, chartColors.redDark],
+                            borderColor: '#ffffff',
+                            borderWidth: 2,
+                        }]
+                    },
+                    options: { 
+                        plugins: { 
+                            datalabels: { display: false } 
+                        } 
+                    }
+                });
+            }
+
+            // Gráfico 3: Divisão do Engajamento (Doughnut)
+            const engagementDonutCtx = document.getElementById('engagementDonutChart')?.getContext('2d');
+            if (engagementDonutCtx) {
+                new Chart(engagementDonutCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Instagram (74%)', 'Facebook (26%)'],
+                        datasets: [{
+                            data: [141114, 49887],
+                            backgroundColor: [chartColors.redDark, chartColors.black],
+                            borderColor: '#ffffff',
+                            borderWidth: 2,
+                        }]
+                    },
+                    options: { 
+                        plugins: { 
+                            datalabels: { display: false } 
+                        } 
+                    }
+                });
+            }
+
+            // Gráfico 4: Taxa de Engaj. Média (Barras)
+            const avgRateBarCtx = document.getElementById('avgRateBarChart')?.getContext('2d');
+            if (avgRateBarCtx) {
+                new Chart(avgRateBarCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Instagram', 'Facebook'], // ORDEM DECRESCENTE
+                        datasets: [{
+                            label: 'Taxa de Engaj. Média (%)',
+                            data: [7.26, 1.80], // ORDEM DECRESCENTE
+                            backgroundColor: [chartColors.redDark, chartColors.black], // ORDEM DECRESCENTE
+                            maxBarThickness: 60,
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            y: { beginAtZero: true, ticks: { callback: formatPercent } } 
+                        },
+                        plugins: { 
+                            datalabels: { display: false } 
+                        }
+                    }
+                });
+            }
+
+            // Gráfico 5: Formatos (Instagram) - Misto (Barras e Linha)
+            const igFormatMixedCtx = document.getElementById('igFormatMixedChart')?.getContext('2d');
+            if (igFormatMixedCtx) {
+                new Chart(igFormatMixedCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Imagem', 'Carrossel', 'Reel'], // ORDEM DECRESCENTE (Taxa)
+                        datasets: [
+                            {
+                                label: 'Alcance Total',
+                                data: [827810, 271011, 843518], // ORDEM DECRESCENTE (Taxa)
+                                backgroundColor: chartColors.black,
+                                yAxisID: 'yAlcance',
+                            },
+                            {
+                                type: 'line',
+                                label: 'Taxa de Engaj. (%)',
+                                data: [9.81, 8.30, 4.44], // ORDEM DECRESCENTE (Taxa)
+                                borderColor: chartColors.redDark,
+                                backgroundColor: chartColors.redDark,
+                                borderWidth: 3,
+                                tension: 0.1,
+                                yAxisID: 'yTaxa',
+                            }
+                        ]
+                    },
+                    options: {
+                        scales: {
+                            yAlcance: {
+                                type: 'linear',
+                                position: 'left',
+                                beginAtZero: true,
+                                title: { display: true, text: 'Alcance' }
+                            },
+                            yTaxa: {
+                                type: 'linear',
+                                position: 'right',
+                                beginAtZero: true,
+                                title: { display: true, text: 'Taxa de Engaj. (%)' },
+                                grid: { drawOnChartArea: false }, 
+                                ticks: { callback: formatPercent } 
+                            }
+                        },
+                        plugins: { 
+                            datalabels: { display: false } 
+                        }
+                    }
+                });
+            }
+
+            // Gráfico 6: Eficiência das Editorias (Horizontal Bar)
+            const editoriaRateHorizontalCtx = document.getElementById('editoriaRateHorizontalChart')?.getContext('2d');
+            if (editoriaRateHorizontalCtx) {
+                new Chart(editoriaRateHorizontalCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: [ // ORDEM DECRESCENTE
+                            'Saúde Mental (IG)', 
+                            'CWA (IG)', 
+                            'Cisjordânia (FB)', 
+                            'CWA - Gaza (FB)', 
+                            'CWA - Gaza (IG)', 
+                            'Saúde Mental (FB)', 
+                            'Update (FB)', 
+                            'Captação (FB)',
+                            'Captação (IG)',
+                            'Depoimento (FB)',
+                            "Crise climática (FB)"
+                        ],
+                        datasets: [{
+                            label: 'Taxa de Engaj. (%)',
+                            data: [21.72, 13.03, 6.67, 5.14, 4.49, 2.99, 2.58, 0.74, 0.69, 0.40, 0.19], // ORDEM DECRESCENTE
+                            backgroundColor: (context) => {
+                                const value = context.raw;
+                                return value > 10 ? chartColors.redDark : (value > 3 ? chartColors.redLight : chartColors.gray);
+                            },
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                ticks: { callback: formatPercent } 
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            datalabels: { display: false } 
+                        }
+                    }
+                });
+            }
+
+            // Gráfico 5.1: Formatos (Facebook) - Misto (Barras e Linha)
+            const fbFormatMixedCtx = document.getElementById('fbFormatMixedChart')?.getContext('2d');
+            if (fbFormatMixedCtx) {
+                new Chart(fbFormatMixedCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Texto', 'Fotos', 'Links', 'Vídeos'], // ORDEM DECRESCENTE (Taxa)
+                        datasets: [
+                            {
+                                label: 'Alcance Total',
+                                data: [13021, 2490443, 61821, 210037], // ORDEM DECRESCENTE (Taxa)
+                                backgroundColor: chartColors.black,
+                                yAxisID: 'yAlcance',
+                            },
+                            {
+                                type: 'line',
+                                label: 'Taxa de Engaj. (%)',
+                                data: [2.49, 1.90, 1.44, 0.58], // ORDEM DECRESCENTE (Taxa)
+                                borderColor: chartColors.redDark,
+                                backgroundColor: chartColors.redDark,
+                                borderWidth: 3,
+                                tension: 0.1,
+                                yAxisID: 'yTaxa',
+                            }
+                        ]
+                    },
+                    options: {
+                        scales: {
+                            yAlcance: {
+                                type: 'linear',
+                                position: 'left',
+                                beginAtZero: true,
+                                title: { display: true, text: 'Alcance' }
+                            },
+                            yTaxa: {
+                                type: 'linear',
+                                position: 'right',
+                                beginAtZero: true,
+                                title: { display: true, text: 'Taxa de Engaj. (%)' },
+                                grid: { drawOnChartArea: false },
+                                ticks: { callback: formatPercent } 
+                            }
+                        },
+                        plugins: { 
+                            datalabels: { display: false } 
+                        }
+                    }
+                });
+            }
+
+            // Gráfico 6.1: Editorias (Instagram) - Misto (Barras e Linha)
+            const igEditoriaMixedCtx = document.getElementById('igEditoriaMixedChart')?.getContext('2d');
+            if (igEditoriaMixedCtx) {
+                new Chart(igEditoriaMixedCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Saúde Mental', 'CWA', 'CWA - Gaza', 'Captação'], // ORDEM DECRESCENTE (Taxa)
+                        datasets: [
+                            {
+                                label: 'Alcance Total',
+                                data: [283383, 120975, 676104, 134423], // ORDEM DECRESCENTE (Taxa)
+                                backgroundColor: chartColors.black,
+                                yAxisID: 'yAlcance',
+                            },
+                            {
+                                type: 'line',
+                                label: 'Taxa de Engaj. (%)',
+                                data: [21.72, 13.03, 4.49, 0.69], // ORDEM DECRESCENTE (Taxa)
+                                borderColor: chartColors.redDark,
+                                backgroundColor: chartColors.redDark,
+                                borderWidth: 3,
+                                tension: 0.1,
+                                yAxisID: 'yTaxa',
+                            }
+                        ]
+                    },
+                    options: {
+                        scales: {
+                            yAlcance: {
+                                type: 'linear',
+                                position: 'left',
+                                beginAtZero: true,
+                                title: { display: true, text: 'Alcance' }
+                            },
+                            yTaxa: {
+                                type: 'linear',
+                                position: 'right',
+                                beginAtZero: true,
+                                title: { display: true, text: 'Taxa de Engaj. (%)' },
+                                grid: { drawOnChartArea: false },
+                                ticks: { callback: formatPercent } 
+                            }
+                        },
+                        plugins: { 
+                            datalabels: { display: false } 
+                        }
+                    }
+                });
+            }
+
+            // Gráfico 6.2: Editorias (Facebook) - Misto (Barras e Linha)
+            const fbEditoriaMixedCtx = document.getElementById('fbEditoriaMixedChart')?.getContext('2d');
+            if (fbEditoriaMixedCtx) {
+                new Chart(fbEditoriaMixedCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['CWA - Gaza', 'Saúde Mental', 'Captação', 'Depoimento'], // ORDEM DECRESCENTE (Taxa)
+                        datasets: [
+                            {
+                                label: 'Alcance Total',
+                                data: [15037, 1309158, 81923, 747241], // ORDEM DECRESCENTE (Taxa)
+                                backgroundColor: chartColors.black,
+                                yAxisID: 'yAlcance',
+                            },
+                            {
+                                type: 'line',
+                                label: 'Taxa de Engaj. (%)',
+                                data: [5.14, 2.99, 0.74, 0.40], // ORDEM DECRESCENTE (Taxa)
+                                borderColor: chartColors.redDark,
+                                backgroundColor: chartColors.redDark,
+                                borderWidth: 3,
+                                tension: 0.1,
+                                yAxisID: 'yTaxa',
+                            }
+                        ]
+                    },
+                    options: {
+                        scales: {
+                            yAlcance: {
+                                type: 'linear',
+                                position: 'left',
+                                beginAtZero: true,
+                                title: { display: true, text: 'Alcance' }
+                            },
+                            yTaxa: {
+                                type: 'linear',
+                                position: 'right',
+                                beginAtZero: true,
+                                title: { display: true, text: 'Taxa de Engaj. (%)' },
+                                grid: { drawOnChartArea: false },
+                                ticks: { callback: formatPercent } 
+                            }
+                        },
+                        plugins: { 
+                            datalabels: { display: false } 
+                        }
+                    }
+                });
+            } 
+
+            // Helper para quebrar labels longas para os gráficos
+            function wrapLabelToArray(str, maxCharsPerLine = 40) { 
+                if (!str) return 'Post não identificado';
+                
+                // Limpa quebras de linha, aspas duplas e pontos de interrogação
+                str = str.replace(/(\r\n|\n|\r)/gm, " ").replace(/"/g, "'").replace(/[?“”#\?]/g, ""); // CORRIGIDO REGEX
+                let firstSentence = `"${str.split('.')[0].trim()}"`; 
+                
+                if (firstSentence.length <= maxCharsPerLine) {
+                    return firstSentence; 
+                }
+
+                let words = firstSentence.split(' ');
+                let lines = [];
+                let currentLine = '';
+
+                for (let word of words) {
+                    if ((currentLine + word).length > maxCharsPerLine && currentLine.length > 0) {
+                        lines.push(currentLine.trim()); 
+                        currentLine = word + ' '; 
+                    } else {
+                        currentLine += word + ' '; 
+                    }
+                }
+                lines.push(currentLine.trim()); 
+
+                return lines.filter(line => line.length > 0); 
+            }
+
+            // --- GRÁFICOS TOP 5 COM LINKS ---
+
+            // Gráfico 7: Top 5 Alcance (Facebook)
+            const topAlcanceFBChartCtx = document.getElementById('topAlcanceFBChart')?.getContext('2d');
+            if (topAlcanceFBChartCtx) {
+                const top5FBAlcanceLinks = [
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid033uckX7ckN2nZCWbAkry8EmUb7uxkvPUyfWQRPsFKxJdf8DRaYVLwT63YKpDZn6iHl', // Nem toda ferida
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid02awcsNi4KBaxJyJrMCmfHcUNFN82GbAc7eop3MpgQ9uWFKLekChEDZUPGYNxcucLSl', // “Quando cheguei ao hospital
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid029oSpAgqVb9vaKbbc6CzFVwg7oPpmCdyTBQfFXb3DMnvdHXKvFULJhPfsvhj3kc1Rl', // Por que precisamos
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid02pkZns5HRr1WkJQD3krLBrVc9oCkGGWUwMorHWzEDbJvNETzu8qfvdXj7CsDJ4bYAl', // Buscar por ajuda
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid02dqUVJySpFDJHKQBXfiiAAfYLPeHVJNRGuxRJ29DvL1Y9mrkKUKSp1ngfFgaWkBMPl'  // Brincar é fundamental
+                ];
+                new Chart(topAlcanceFBChartCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            wrapLabelToArray("Nem toda ferida é visível"),
+                            wrapLabelToArray("Quando cheguei ao hospital com meu filho, soube que as equipes de MSF tratavam os pacientes gratuitamente"),
+                            wrapLabelToArray("Por que precisamos falar sobre saúde mental"),
+                            wrapLabelToArray("Buscar por ajuda e compreender que o que você sente precisa de atenção são os primeiros passos"),
+                            wrapLabelToArray("Brincar é fundamental")
+                        ],
+                        datasets: [{
+                            label: 'Alcance',
+                            data: [679786, 548830, 234471, 224389, 197528], // DADOS FIÉIS AO ARQUIVO
+                            backgroundColor: chartColors.redLight,
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        scales: { x: { beginAtZero: true } },
+                        plugins: { 
+                            legend: { display: false },
+                            datalabels: { display: false } 
+                        },
+                        onClick: (event, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const url = top5FBAlcanceLinks[index];
+                                if (url) {
+                                    window.open(url, '_blank');
+                                }
+                            }
+                        },
+                        onHover: (event, chartElement) => {
+                            const canvas = event.native.target;
+                            if (chartElement.length > 0) {
+                                canvas.style.cursor = 'pointer';
+                            } else {
+                                canvas.style.cursor = 'default';
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Gráfico 8: Top 5 Alcance (Instagram)
+            const topAlcanceIGChartCtx = document.getElementById('topAlcanceIGChart')?.getContext('2d');
+            if (topAlcanceIGChartCtx) {
+                // *** DADOS E LINKS CORRIGIDOS CONFORME AUDITORIA (ALCANCE.xlsx - instagram.csv) ***
+                const top5IGAlcanceLinks = [
+                    'https://www.instagram.com/reel/DOn7rJ5kmhp/', // Mais de 64 mil (298k)
+                    'https://www.instagram.com/p/DOy-TBhDki9/', // A intensificação (257k)
+                    'https://www.instagram.com/p/DOJAPXbDaCc/', // Será que seremos (227k)
+                    'https://www.instagram.com/reel/DO9gP-lEvGo/', // #AFEGANISTÃO (220k)
+                    'https://www.instagram.com/p/DORf5k3jmkU/'  // Por que precisamos (135k)
+                ];
+                new Chart(topAlcanceIGChartCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: [ // DADOS CORRIGIDOS
+                            wrapLabelToArray("Mais de 64 mil pessoas mortas"),
+                            wrapLabelToArray("A intensificação e a maior frequência de eventos climáticos extremos"),
+                            wrapLabelToArray("Será que seremos T-O-T-A-L-M-E-N-T-E premiadas de novo"),
+                            wrapLabelToArray("AFEGANISTÃO | Após o terremoto, as necessidades da população são enormes"),
+                            wrapLabelToArray("Por que precisamos falar sobre saúde mental")
+                        ],
+                        datasets: [{
+                            label: 'Alcance',
+                            data: [298200, 257227, 227625, 220106, 135196], // DADOS CORRIGIDOS
+                            backgroundColor: chartColors.redLight,
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        scales: { x: { beginAtZero: true } },
+                        plugins: { 
+                            legend: { display: false },
+                            datalabels: { display: false } 
+                        },
+                        onClick: (event, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const url = top5IGAlcanceLinks[index];
+                                if (url) {
+                                    window.open(url, '_blank');
+                                }
+                            }
+                        },
+                        onHover: (event, chartElement) => {
+                            const canvas = event.native.target;
+                            if (chartElement.length > 0) {
+                                canvas.style.cursor = 'pointer';
+                            } else {
+                                canvas.style.cursor = 'default';
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Gráfico 9: Top 5 Engajamento (Facebook)
+            const topEngajamentoFBChartCtx = document.getElementById('topEngajamentoFBChart')?.getContext('2d');
+            if (topEngajamentoFBChartCtx) {
+                const top5FBEngLinks = [
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid02nwiwwH6gmavCwPYQPE3VCSjtdDDGuCgjgbhBRXbxndVCiDY7yatpEi1noYMqZiCPl',
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid029oSpAgqVb9vaKbbc6CzFVwg7oPpmCdyTBQfFXb3DMnvdHXKvFULJhPfsvhj3kc1Rl',
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid02DREnY1gYzLoFs9hNUg7x3ZFJrw1fZ3wjfPEbg3L9kz8emtmv54nNXTweAGyMp9Etl',
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid0X64rF51pEtQ54hbje4dTQ4oeH68xCQ9fXEerCMGTSC5Dzhf9Q5E8LXitk1FX6bWgl',
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid033uckX7ckN2nZCWbAkry8EmUb7uxkvPUyfWQRPsFKxJdf8DRaYVLwT63YKpDZn6iHl'
+                ];
+                new Chart(topEngajamentoFBChartCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            wrapLabelToArray("O medo faz parte de nós, mas quando ele paralisa"),
+                            wrapLabelToArray("Por que precisamos falar sobre saúde mental"),
+                            wrapLabelToArray("Na Cisjordânia, Palestina, o cotidiano das pessoas é marcado por restrições de movimento"),
+                            wrapLabelToArray("Estas são palavras de Emad, um homem palestino de 36 anos de idade"),
+                            wrapLabelToArray("Nem toda ferida é visível")
+                        ],
+                        datasets: [{
+                            label: 'Engajamento',
+                            data: [35143, 2003, 1909, 1786, 1669], // Dados fiéis ao arquivo
+                            backgroundColor: chartColors.redLight,
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        scales: { x: { beginAtZero: true } },
+                        plugins: { 
+                            legend: { display: false },
+                            datalabels: { display: false } 
+                        },
+                        onClick: (event, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const url = top5FBEngLinks[index];
+                                if (url) {
+                                    window.open(url, '_blank');
+                                }
+                            }
+                        },
+                        onHover: (event, chartElement) => {
+                            const canvas = event.native.target;
+                            if (chartElement.length > 0) {
+                                canvas.style.cursor = 'pointer';
+                            } else {
+                                canvas.style.cursor = 'default';
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Gráfico 10: Top 5 Engajamento (Instagram)
+            const topEngajamentoIGChartCtx = document.getElementById('topEngajamentoIGChart')?.getContext('2d');
+            if (topEngajamentoIGChartCtx) {
+                // *** LINKS E DADOS CORRIGIDOS CONFORME AUDITORIA (ENGAJAMENTO.xlsx - instagram.csv) ***
+                const top5IGEngLinks = [
+                    'https://www.instagram.com/p/DORf5k3jmkU/', // Por que precisamos (34.6k)
+                    'https://www.instagram.com/p/DOg8uNQjNuB/', // Buscar por ajuda (25.3k)
+                    'https://www.instagram.com/p/DOWzBCNDuXg/', // Ninguém está seguro (15.7k)
+                    'https://www.instagram.com/p/DPKJZAvCcJV/', // O medo faz parte (15.1k)
+                    'https://www.instagram.com/p/DObsTB8gPa9/'  // Brincar é fundamental (14.2k)
+                ];
+
+                new Chart(topEngajamentoIGChartCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: [ // DADOS CORRIGIDOS
+                            wrapLabelToArray("Por que precisamos falar sobre saúde mental"),
+                            wrapLabelToArray("Buscar por ajuda e compreender que o que você sente precisa de atenção"),
+                            wrapLabelToArray("Ninguém está seguro no Sudão"),
+                            wrapLabelToArray("O medo faz parte de nós, mas quando ele paralisa"),
+                            wrapLabelToArray("Brincar é fundamental") // DADO CORRIGIDO
+                        ],
+                        datasets: [{
+                            label: 'Engajamento',
+                            data: [34643, 25394, 15761, 15152, 14202], // DADOS CORRIGIDOS
+                            backgroundColor: chartColors.redLight,
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        scales: { x: { beginAtZero: true } },
+                        plugins: { 
+                            legend: { display: false },
+                            datalabels: { display: false } 
+                        },
+                        onClick: (event, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const url = top5IGEngLinks[index];
+                                if (url) {
+                                    window.open(url, '_blank');
+                                }
+                            }
+                        },
+                        onHover: (event, chartElement) => {
+                            const canvas = event.native.target;
+                            if (chartElement.length > 0) {
+                                canvas.style.cursor = 'pointer';
+                            } else {
+                                canvas.style.cursor = 'default';
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Gráfico 11: Top 5 Taxa de Engaj. (Facebook)
+            const topTaxaFBChartCtx = document.getElementById('topTaxaFBChart')?.getContext('2d');
+            if (topTaxaFBChartCtx) {
+                const top5FBTaxaLinks = [
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid02DREnY1gYzLoFs9hNUg7x3ZFJrw1fZ3wjfPEbg3L9kz8emtmv54nNXTweAGyMp9Etl',
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid02gGTwwrSxcSLi9tnaoc2m3yTTHn4haLvMx8e8kNhE4TbAdE719e187R2JbCaXfBsHl',
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid02pkZns5HRr1WkJQD3krLBrVc9oCkGGWUwMorHWzEDbJvNETzu8qfvdXj7CsDJ4bYAl',
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid0aKMykePJPpjGzo4TmMtpiaT6Fs3ejyJpyUSA32m9koLHHzfCFzFzAZiPo8wjxVetl',
+                    'https://www.facebook.com/MedicosSemFronteiras/posts/pfbid0syyHnqfkX2UM4XTUAXfhDY996PH3nm9dXMgJarsMDBezXNGN9CoaCjLQELJAmaVdl'
+                ];
+                new Chart(topTaxaFBChartCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            wrapLabelToArray("Na Cisjordânia, Palestina, o cotidiano das pessoas é marcado por restrições de movimento"),
+                            wrapLabelToArray("Estamos profundamente tristes com a morte de mais um profissional de Médicos Sem Fronteiras em Gaza"),
+                            wrapLabelToArray("Buscar por ajuda e compreender que o que você sente precisa de atenção são os primeiros passos"),
+                            wrapLabelToArray("TERREMOTO NO AFEGANISTÃO | Médicos Sem Fronteiras visitou o hospital de Nangarhar"),
+                            wrapLabelToArray("Terremoto no AFEGANISTÃO")
+                        ],
+                        datasets: [{
+                            label: 'Taxa de Engaj. (%)',
+                            data: [6.71, 4.45, 3.08, 2.68, 2.49], // Dados fiéis ao arquivo
+                            backgroundColor: chartColors.redLight,
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        scales: { x: { beginAtZero: true, ticks: { callback: formatPercent } } }, // FIX
+                        plugins: { 
+                            legend: { display: false },
+                            datalabels: { display: false } 
+                        },
+                        onClick: (event, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const url = top5FBTaxaLinks[index];
+                                if (url) {
+                                    window.open(url, '_blank');
+                                }
+                            }
+                        },
+                        onHover: (event, chartElement) => {
+                            const canvas = event.native.target;
+                            if (chartElement.length > 0) {
+                                canvas.style.cursor = 'pointer';
+                            } else {
+                                canvas.style.cursor = 'default';
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Gráfico 12: Top 5 Taxa de Engaj. (Instagram)
+            const topTaxaIGChartCtx = document.getElementById('topTaxaIGChart')?.getContext('2d');
+            if (topTaxaIGChartCtx) {
+                 // *** LINKS E DADOS CORRIGIDOS CONFORME AUDITORIA (% ENGAJAMENTO.xlsx - instagram.csv, com filtro >30k alcance) ***
+                 const top5IGTaxaLinks = [ 
+                    'https://www.instagram.com/p/DPKJZAvCcJV/', // O medo (31.89%)
+                    'https://www.instagram.com/p/DOg8uNQjNuB/', // Buscar por ajuda (30.44%)
+                    'https://www.instagram.com/p/DORf5k3jmkU/', // Por que precisamos (25.62%)
+                    'https://www.instagram.com/p/DObsTB8gPa9/', // Brincar é fundamental (17.79%)
+                    'https://www.instagram.com/p/DOWzBCNDuXg/'  // Ninguém está seguro (13.03%)
+                ];
+                new Chart(topTaxaIGChartCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: [ // DADOS ATUALIZADOS
+                            wrapLabelToArray("O medo faz parte de nós, mas quando ele paralisa"),
+                            wrapLabelToArray("Buscar por ajuda e compreender que o que você sente precisa de atenção"),
+                            wrapLabelToArray("Por que precisamos falar sobre saúde mental"),
+                            wrapLabelToArray("Brincar é fundamental"),
+                            wrapLabelToArray("Ninguém está seguro no Sudão")
+                        ],
+                        datasets: [{
+                            label: 'Taxa de Engaj. (%)',
+                            data: [31.89, 30.44, 25.62, 17.79, 13.03], // DADOS ATUALIZADOS
+                            backgroundColor: chartColors.redLight,
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        scales: { x: { beginAtZero: true, ticks: { callback: formatPercent } } }, // FIX
+                        plugins: { 
+                            legend: { display: false },
+                            datalabels: { display: false } 
+                        },
+                        onClick: (event, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const url = top5IGTaxaLinks[index];
+                                if (url) {
+                                    window.open(url, '_blank');
+                                }
+                            }
+                        },
+                        onHover: (event, chartElement) => {
+                            const canvas = event.native.target;
+                            if (chartElement.length > 0) {
+                                canvas.style.cursor = 'pointer';
+                            } else {
+                                canvas.style.cursor = 'default';
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Gráfico 13: Top 5 Posts (LinkedIn)
+            const topLinkedInChartCtx = document.getElementById('topLinkedInChart')?.getContext('2d');
+            if (topLinkedInChartCtx) {
+                const top5LiLinks = [
+                    'https://www.linkedin.com/feed/update/urn:li:ugcPost:7378439986641113090/',
+                    'https://www.linkedin.com/feed/update/urn:li:share:7374810091666993152/',
+                    'https://www.linkedin.com/feed/update/urn:li:share:7368987064802979840/',
+                    'https://www.linkedin.com/feed/update/urn:li:share:7374176821862551552/',
+                    'https://www.linkedin.com/feed/update/urn:li:share:7374541467949817859/'
+                ];
+                new Chart(topLinkedInChartCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            wrapLabelToArray("Vagas: Analista de Captação de Recursos (Aquisição) | Analista de Captação de Recursos (Relacionamento) | Assistente de Captação de Recursos (Relacionamento)"),
+                            wrapLabelToArray("Vagas: Analista de Recrutamento e Seleção (temporário) | Analista de Desenvolvimento (temporário)"),
+                            wrapLabelToArray("Vagas: Coordenador(a) de Captação de Recursos (Relacionamento com Doadores)"),
+                            wrapLabelToArray("Como profissionais de saúde, testemunhamos o impacto de conflitos armados, desastres naturais e epidemias na vida de milhões de pessoas"),
+                            wrapLabelToArray("A brasileira Laura Laucz, médica que atua em nosso navio de resgate, o #GeoBarents")
+                        ],
+                        datasets: [{
+                            label: 'Interações',
+                            data: [106, 95, 78, 70, 65],
+                            backgroundColor: chartColors.li,
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        scales: { x: { beginAtZero: true } },
+                        plugins: { 
+                            legend: { display: false },
+                            datalabels: { display: false } 
+                        },
+                        onClick: (event, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const url = top5LiLinks[index];
+                                if (url) {
+                                    window.open(url, '_blank');
+                                }
+                            }
+                        },
+                        onHover: (event, chartElement) => {
+                            const canvas = event.native.target;
+                            if (chartElement.length > 0) {
+                                canvas.style.cursor = 'pointer';
+                            } else {
+                                canvas.style.cursor = 'default';
+                            }
+                        }
+                    }
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
+
